@@ -36,26 +36,26 @@ while True:
     # 6 - Do any "per frame" actions
 
     # 7 - Clear the window
-    window.fill(GRAY)
+window.fill(GRAY)
 
-    # 8 - Draw square box with lines
-    pygame.draw.line(window, BLUE, (CENTER_X, CENTER_Y),
-                     (CENTER_X + 40, CENTER_Y), 4)
-    pygame.draw.line(window, BLUE, (CENTER_X, CENTER_Y),
-                     (CENTER_X, CENTER_Y + 40), 4)
-    pygame.draw.line(window, BLUE, (CENTER_X, CENTER_Y + 40),
-                     (CENTER_X + 40, CENTER_Y + 40), 4)
-    pygame.draw.line(window, BLUE, (CENTER_X + 40, CENTER_Y),
-                     (CENTER_X + 40, CENTER_Y + 40), 4)
+# 8 - Draw square box with lines
+pygame.draw.line(window, BLUE, (CENTER_X, CENTER_Y),
+                 (CENTER_X + 40, CENTER_Y), 4)
+pygame.draw.line(window, BLUE, (CENTER_X, CENTER_Y),
+                 (CENTER_X, CENTER_Y + 40), 4)
+pygame.draw.line(window, BLUE, (CENTER_X, CENTER_Y + 40),
+                 (CENTER_X + 40, CENTER_Y + 40), 4)
+pygame.draw.line(window, BLUE, (CENTER_X + 40, CENTER_Y),
+                 (CENTER_X + 40, CENTER_Y + 40), 4)
 
-    # 9 - Draw square box with rect
-    pygame.draw.rect(window, RED, (CENTER_X - 40, CENTER_Y - 40, 40, 40), 4)
-    pygame.draw.rect(window, RED, (CENTER_X - 40, CENTER_Y + 40, 40, 40), 4)
-    pygame.draw.rect(window, RED, (CENTER_X + 40, CENTER_Y - 40, 40, 40), 4)
-    pygame.draw.rect(window, RED, (CENTER_X + 40, CENTER_Y + 40, 40, 40), 4)
+# 9 - Draw square box with rect
+pygame.draw.rect(window, RED, (CENTER_X - 40, CENTER_Y - 40, 40, 40), 4)
+pygame.draw.rect(window, RED, (CENTER_X - 40, CENTER_Y + 40, 40, 40), 4)
+pygame.draw.rect(window, RED, (CENTER_X + 40, CENTER_Y - 40, 40, 40), 4)
+pygame.draw.rect(window, RED, (CENTER_X + 40, CENTER_Y + 40, 40, 40), 4)
 
-    # 10 - Update the window
-    pygame.display.update()
+# 10 - Update the window
+pygame.display.update()
 
-    # 11 - Slow things down a bit
-    clock.tick(FRAMES_PER_SECOND)  # make pygame wait
+# 11 - Slow things down a bit
+clock.tick(FRAMES_PER_SECOND)  # make pygame wait

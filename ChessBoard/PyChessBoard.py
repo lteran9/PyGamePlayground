@@ -2,55 +2,37 @@
 import pygame
 from pygame.locals import *
 import sys
+from Constants import *
 
-# 2 - Define contstans
-WINDOW_WIDTH = 640
-WINDOW_HEIGHT = 480
-FRAMES_PER_SECOND = 30
-GRAY = (230, 230, 230)
-BLACK = (0, 0, 0)
-WHITE = (255, 255, 255)
-RED = (255, 0, 0)
-GREEN = (0, 255, 0)
-BLUE = (0, 0, 255)
-YELLOW = (255, 255, 0)
-TEAL = (0, 255, 255)
-PURPLE = (255, 0, 255)
-GRID_TOP_START = 40
-GRID_LEFT_START = 40
-GRID_ROWS = 8
-GRID_COLUMNS = 8
-GRID_WIDTH_HEIGHT = 40
-
-# 3 - Initialize the world
+# 2 - Initialize the world
 pygame.init()
-window = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
+window = pygame.display.set_mode(
+    (Constants.WINDOW_WIDTH, Constants.WINDOW_HEIGHT))
 clock = pygame.time.Clock()
 
-# 4 - Loop forever
+# 3 - Loop forever
 while True:
-    # 5 - Check for and handle events
+    # 4 - Check for and handle events
     for event in pygame.event.get():
         # Clicked the close button? Quit pygame and end the program
         if event.type == pygame.QUIT:
             pygame.quit()
             sys.exit()
 
-    # 6 - Do any "per frame" actions
+    # 4 - Do any "per frame" actions
 
-    # 7 - Clear the window
-    window.fill(GRAY)
+    # 5 - Clear the window
+    window.fill(Constants.GRAY)
 
-    # 8 - Draw board
-    index = 0
-    for i in range(GRID_ROWS):
-        for j in range(GRID_COLUMNS):
-            color = WHITE if (i + j) % 2 == 0 else BLACK
-            pygame.draw.rect(window, color, (GRID_LEFT_START + (GRID_WIDTH_HEIGHT * i), GRID_TOP_START + (
-                GRID_WIDTH_HEIGHT * j), GRID_WIDTH_HEIGHT, GRID_WIDTH_HEIGHT), 0)
+    # 6 - Draw board
+    for i in range(Constants.GRID_ROWS):
+        for j in range(Constants.GRID_COLUMNS):
+            color = Constants.WHITE if (i + j) % 2 == 0 else Constants.BLACK
+            pygame.draw.rect(window, color, (Constants.GRID_LEFT_START + (Constants.GRID_WIDTH_HEIGHT * i), Constants.GRID_TOP_START + (
+                Constants.GRID_WIDTH_HEIGHT * j), Constants.GRID_WIDTH_HEIGHT, Constants.GRID_WIDTH_HEIGHT), 0)
 
-    # 10 - Update the window
+    # 7 - Update the window
     pygame.display.update()
 
-    # 11 - Slow things down a bit
-    clock.tick(FRAMES_PER_SECOND)  # make pygame wait
+    # 8 - Slow things down a bit
+    clock.tick(Constants.FRAMES_PER_SECOND)  # make pygame wait
